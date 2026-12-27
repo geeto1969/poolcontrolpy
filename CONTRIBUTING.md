@@ -43,10 +43,10 @@ If you are proposing a feature:
 Ready to contribute? Here's how to set up `poolcontrolpy` for local development.
 
 1. Download a copy of `poolcontrolpy` locally.
-2. Install `poolcontrolpy` using `poetry`:
+2. Install [uv](https://docs.astral.sh/uv/), then use it to install `poolcontrolpy` and its tools:
 
     ```console
-    $ poetry install
+    $ uv sync
     ```
 
 3. Use `git` (or similar) to create a branch for local development and make your changes:
@@ -55,7 +55,11 @@ Ready to contribute? Here's how to set up `poolcontrolpy` for local development.
     $ git checkout -b name-of-your-bugfix-or-feature
     ```
 
-4. When you're done making changes, check that your changes conform to any code formatting requirements and pass any tests.
+4. When you're done making changes, run all the checks:
+
+    ```console
+    $ ./scripts/validate.sh
+    ```
 
 5. Commit your changes and open a pull request.
 
@@ -66,6 +70,15 @@ Before you submit a pull request, check that it meets these guidelines:
 1. The pull request should include additional tests if appropriate.
 2. If the pull request adds functionality, the docs should be updated.
 3. The pull request should work for all currently supported operating systems and versions of Python.
+
+## Releasing
+
+For the maintainer. Merging a pull request that raises the version number in `pyproject.toml` publishes it to PyPI and creates the tag. Any other merge publishes nothing. A published version can be withdrawn, but not replaced.
+
+Once, before the first release this way:
+
+1. On GitHub, under Settings, Environments, create the environment `pypi`, and allow only the branch `main` to use it.
+2. On PyPI, under the project's Publishing page, add a trusted publisher for GitHub: this repository, the workflow `release.yml` and the environment `pypi`. No password or token is stored.
 
 ## Code of Conduct
 

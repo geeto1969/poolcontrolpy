@@ -1,6 +1,12 @@
 # Changelog
 
-<!--next-version-placeholder-->
+Newest first.
+
+## Unreleased
+
+- Python 3.11 or newer is now required. Older versions no longer get security fixes (#2)
+- Removed the `asyncio` package from what gets installed. It is part of Python itself (#2)
+- Moved from Poetry to uv, and from releasing on every merge to releasing only when the version number is raised (#2)
 
 ## v0.2.16 (2023-09-22)
 

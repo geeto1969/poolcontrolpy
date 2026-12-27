@@ -1,5 +1,5 @@
-import logging
 import json
+import logging
 
 import aiohttp
 
@@ -59,7 +59,7 @@ class Controller:
         except HostError:
             return False
 
-        return bool(not data['appVersion'] == "")
+        return bool(data['appVersion'] != "")
 
     async def fetchconfig(self) -> bool:
         """Fetch the current controller configuration
@@ -78,7 +78,7 @@ class Controller:
             self._model = self._config["equipment"]["model"]
             self._version = self._config["appVersion"]
 
-        return bool(not self._config['appVersion'] == "")
+        return bool(self._config['appVersion'] != "")
 
 
 class _RequestsHandler:

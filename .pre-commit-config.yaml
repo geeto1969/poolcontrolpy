@@ -1,0 +1,24 @@
+# Runs on every commit, after `pre-commit install`.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: check-json
+      - id: check-yaml
+        args: [--unsafe] # accepts custom tags, as used by Home Assistant
+      - id: detect-private-key
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: check-visibility
+        name: secret files match public/private marking
+        entry: ./scripts/check-visibility.sh
+        language: system
+        always_run: true
+        pass_filenames: false

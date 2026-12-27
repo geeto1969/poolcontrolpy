@@ -1,0 +1,27 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "docker:pinDigests"],
+  "minimumReleaseAge": "3 days",
+  "pre-commit": { "enabled": true },
+  "labels": ["update"],
+  "packageRules": [
+    {
+      "description": "These registries don't publish release dates, so a waiting period would hold updates forever",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/**", "cr.agentgateway.dev/**"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Major versions wait on the dashboard until Kevin ticks them",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "A new major PostgreSQL version needs its data converted first",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}

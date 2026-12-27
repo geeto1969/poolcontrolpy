@@ -1,0 +1,62 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./scripts/validate.sh)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh issue close *)",
+      "Bash(gh api *state=closed*)",
+      "Bash(gh api *state=\"closed*)",
+      "Bash(gh api *state='closed*)",
+      "Bash(gh api *status=*Done*)",
+      "Bash(gh api *status=*done*)",
+      "Bash(gh api *status=*Not planned*)",
+      "Bash(gh api *status=*not planned*)",
+      "Bash(gh api *status=*Duplicate*)",
+      "Bash(gh api *status=*duplicate*)",
+      "Bash(gh api *--input*)",
+      "Bash(gh api *closeIssue*)",
+      "Bash(gh api *setIssueStatus*)",
+      "Bash(gh api *updateIssue*)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.before-restore)",
+      "Read(**/secrets/**)",
+      "Read(**/.htpasswd)",
+      "Read(**/acme.json)",
+      "Read(**/keys.txt)",
+      "Read(**/*.key)",
+      "Read(**/*.pem)",
+      "Edit(**/secrets.sops.env)",
+      "Bash(sops *)",
+      "Bash(ssh *)",
+      "Bash(sudo *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh repo edit *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git commit --no-verify *)",
+      "Bash(git commit * --no-verify *)",
+      "Bash(uv publish)",
+      "Bash(uv publish *)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/validate.sh 1>&2 || exit 2",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
