@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Unreleased
+
+- The pull request template has examples that fit a Python library. Nothing changes for users
+
 ## v0.3.0 (2026-12-27)
 
 - Python 3.11 or newer is now required. Older versions no longer get security fixes (#2)
