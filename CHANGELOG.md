@@ -4,7 +4,7 @@ Newest first.
 
 ## Unreleased
 
-- This project's own rules for Claude moved to `.claude/rules/project.md`, with project template 1.4.0. Nothing changes for users
+- This project's own rules for Claude moved to `.claude/rules/project.md`, with project template 1.4.0. Nothing changes for users (#5)
 - The pull request template has examples that fit a Python library. Nothing changes for users (#4)
 
 ## v0.3.0 (2026-12-27)
