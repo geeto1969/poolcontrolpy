@@ -31,5 +31,4 @@ Visibility: public
 
 ## Gotchas
 
-- Sample data must be made up. Never use a real location, device name or home detail in tests, docs or examples.
-- `docs/` is also the public documentation website. `docs/decisions/` and `docs/runbooks/` are left out of it in `docs/conf.py`.
+Add anything you have had to be told twice.
