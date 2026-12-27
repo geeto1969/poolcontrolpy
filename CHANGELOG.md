@@ -4,7 +4,7 @@ Newest first.
 
 ## Unreleased
 
-- The pull request template has examples that fit a Python library. Nothing changes for users
+- The pull request template has examples that fit a Python library. Nothing changes for users (#4)
 
 ## v0.3.0 (2026-12-27)
 
