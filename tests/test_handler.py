@@ -36,7 +36,7 @@ async def test_host_connected(aiohttp_server):
     async with aiohttp.ClientSession() as client:
         reqhandler = poolcontrolpy._RequestsHandler(client, server.host, server.port)
         try:
-            resp = await reqhandler.get("/config/circuit/1")
+            await reqhandler.get("/config/circuit/1")
         except Exception:
             assert False, 'Raised unexpected Exception'
         else:
@@ -55,7 +55,7 @@ async def test_host_rejection(aiohttp_server):
     async with aiohttp.ClientSession() as client:
         reqhandler = poolcontrolpy._RequestsHandler(client, server.host, server.port + 1)
         try:
-            resp = await reqhandler.get("/config/circuit/1")
+            await reqhandler.get("/config/circuit/1")
         except HostError:
             assert True, 'Raised expected HostError'
         except Exception:
@@ -75,7 +75,7 @@ async def test_resource_missing(aiohttp_server):
     async with aiohttp.ClientSession() as client:
         reqhandler = poolcontrolpy._RequestsHandler(client, server.host, server.port)
         try:
-            resp = await reqhandler.get("/config/circuit/1")
+            await reqhandler.get("/config/circuit/1")
         except HostError:
             assert False, 'Bad Test: Connection rejected'
         except ResourceError:
@@ -98,7 +98,7 @@ async def test_resource_bad_type(aiohttp_server):
     async with aiohttp.ClientSession() as client:
         reqhandler = poolcontrolpy._RequestsHandler(client, server.host, server.port)
         try:
-            resp = await reqhandler.get("/config/circuit/2")
+            await reqhandler.get("/config/circuit/2")
         except HostError:
             assert False, 'Bad Test: Connection rejected'
         except ResourceError:

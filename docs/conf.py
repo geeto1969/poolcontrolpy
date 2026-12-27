@@ -6,9 +6,9 @@
 
 # -- Project information -----------------------------------------------------
 
-project = u"poolcontrolpy"
-copyright = u"2022, Kevin Robinson"
-author = u"Kevin Robinson"
+project = "poolcontrolpy"
+copyright = "2022, Kevin Robinson"
+author = "Kevin Robinson"
 
 # -- General configuration ---------------------------------------------------
 
@@ -23,10 +23,13 @@ extensions = [
 ]
 autoapi_dirs = ["../src"]
 
+# Show the saved results. Running the example needs a real pool controller.
+nb_execution_mode = "off"
+
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+exclude_patterns = ["_build", "decisions", "runbooks", "Thumbs.db", ".DS_Store"]
 
 # -- Options for HTML output -------------------------------------------------
 

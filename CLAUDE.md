@@ -1,0 +1,35 @@
+# poolcontrolpy
+
+Package for accessing nodejs-poolController
+
+Visibility: public
+
+## Rules
+
+- Anyone can read this repository. Never add `secrets.sops.env`, real hostnames, IP addresses, home details or personal data, even encrypted.
+- Do not change the `Visibility:` line. Kevin changes it, by running `copier update`.
+- Work on a branch and open a pull request. Never merge it; Kevin merges.
+- Never ask for, print or write a real password, token or key.
+- GitHub issues are the backlog: every later task, open question and known problem is an issue, in the repository where the change will be made. Check for an existing issue first. Label it `waiting` if it depends on a date or an event.
+- Issue statuses show where work stands. Todo means Kevin has chosen it to do next: only he sets it. Never assign an issue to a person, because GitHub then moves it from Backlog to Todo.
+- Never close an issue, or set it to Done, Not planned or Duplicate, unless Kevin has said so in this conversation. His saying that the finished work works is enough. Issues you create only for testing are the exception.
+- `STATUS.md` describes only the present: current state, temporary measures, work in progress, and a link to the Todo list. Say what each linked issue or pull request is, not just its number. Never write the same thing up in both.
+- `docs/decisions/` explains past choices. Read the relevant record before reversing one.
+
+## Commands
+
+- Check everything: `./scripts/validate.sh`
+
+## Python
+
+- Use uv for everything: `uv add NAME`, `uv run pytest`, `uv run ruff check`. Never edit `uv.lock` by hand.
+- Support Python 3.11 and newer. GitHub also tests the oldest version in `pyproject.toml`.
+- Other people install this. Merging a new version number publishes it to PyPI, and a published version can never be replaced. Change the number only when Kevin wants a release, and give the reason in the pull request.
+- Propose the number: the last part for a fix, the middle for an addition that breaks nothing, the first for anything that could break existing users' code. Before 1.0, a breaking change raises the middle part instead.
+- `./scripts/check-breaking.sh` compares the public functions with the last release. It cannot see a function that keeps its name but behaves differently, so think about that yourself.
+- Never publish by hand.
+
+## Gotchas
+
+- Sample data must be made up. Never use a real location, device name or home detail in tests, docs or examples.
+- `docs/` is also the public documentation website. `docs/decisions/` and `docs/runbooks/` are left out of it in `docs/conf.py`.

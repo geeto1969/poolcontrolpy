@@ -2,7 +2,6 @@ import aiohttp
 
 from poolcontrolpy.poolcontrolpy import Controller
 
-
 routes = aiohttp.web.RouteTableDef()
 
 
@@ -62,7 +61,7 @@ async def test_fetchconfig_good(aiohttp_server):
     async with aiohttp.ClientSession() as client:
         controller = Controller(client, server.host, server.port)
         try:
-            resp = await controller.fetchconfig()
+            await controller.fetchconfig()
         except Exception: # pylint: disable=broad-except
             assert False, 'Raised unexpected Exception'
         else:

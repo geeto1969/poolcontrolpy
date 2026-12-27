@@ -1,0 +1,12 @@
+# Written by Copier. Do not edit by hand; run `copier update` instead.
+_commit: v1.3.0
+_src_path: gh:geeto1969/project-template
+description: Package for accessing nodejs-poolController
+github_owner: geeto1969
+project_name: poolcontrolpy
+project_slug: poolcontrolpy
+project_types:
+- python
+python_library: true
+python_package: poolcontrolpy
+visibility: public

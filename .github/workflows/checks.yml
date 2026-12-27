@@ -1,0 +1,52 @@
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  public: # runs the moment a private repository is made public
+  schedule:
+    - cron: "17 11 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the secret checks read the whole history
+          persist-credentials: false
+
+      - name: Public/private marking matches GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          actual="$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)"
+          ./scripts/check-visibility.sh --actual "$actual"
+
+      - name: No secrets anywhere in the history
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            git /repo --redact --no-banner
+
+      - name: File checks
+        env:
+          SKIP: gitleaks,check-visibility # both already ran above
+        run: pipx run pre-commit run --all-files --show-diff-on-failure
+
+      - name: Install uv (Python projects)
+        if: hashFiles('uv.lock') != ''
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Validate
+        run: ./scripts/validate.sh
+
+      - name: Tests on the oldest supported Python
+        if: hashFiles('uv.lock') != ''
+        run: |
+          oldest="$(sed -nE 's/^requires-python = ">=([0-9.]+).*/\1/p' pyproject.toml)"
+          uv run --isolated --locked --python "${oldest:?no oldest version in pyproject.toml}" pytest -q
