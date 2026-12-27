@@ -15,6 +15,7 @@ Visibility: public
 - Never close an issue, or set it to Done, Not planned or Duplicate, unless Kevin has said so in this conversation. His saying that the finished work works is enough. Issues you create only for testing are the exception.
 - `STATUS.md` describes only the present: current state, temporary measures, work in progress, and a link to the Todo list. Say what each linked issue or pull request is, not just its number. Never write the same thing up in both.
 - `docs/decisions/` explains past choices. Read the relevant record before reversing one.
+- This project's own rules are in `.claude/rules/project.md`. Add new ones there. This file and the skills come from the template, and lines added to them conflict with its updates.
 
 ## Commands
 
@@ -28,7 +29,3 @@ Visibility: public
 - Propose the number: the last part for a fix, the middle for an addition that breaks nothing, the first for anything that could break existing users' code. Before 1.0, a breaking change raises the middle part instead.
 - `./scripts/check-breaking.sh` compares the public functions with the last release. It cannot see a function that keeps its name but behaves differently, so think about that yourself.
 - Never publish by hand.
-
-## Gotchas
-
-Add anything you have had to be told twice.
