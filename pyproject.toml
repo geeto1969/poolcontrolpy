@@ -1,6 +1,6 @@
 [project]
 name = "poolcontrolpy"
-version = "0.2.16"
+version = "0.3.0"
 description = "Package for accessing nodejs-poolController"
 authors = [{ name = "Kevin Robinson" }]
 license = "MIT"
@@ -29,6 +29,9 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-name = "poolcontrolpy"
+
+[tool.uv.dependency-groups]
+docs = { requires-python = ">=3.13" } # older versions get a docutils with known security problems
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
