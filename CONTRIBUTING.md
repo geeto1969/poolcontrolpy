@@ -43,11 +43,7 @@ If you are proposing a feature:
 Ready to contribute? Here's how to set up `poolcontrolpy` for local development.
 
 1. Download a copy of `poolcontrolpy` locally.
-2. Install [uv](https://docs.astral.sh/uv/), then use it to install `poolcontrolpy` and its tools:
-
-    ```console
-    $ uv sync
-    ```
+2. Open it in the development container, as described below. Everything you need is installed there.
 
 3. Use `git` (or similar) to create a branch for local development and make your changes:
 
@@ -62,6 +58,16 @@ Ready to contribute? Here's how to set up `poolcontrolpy` for local development.
     ```
 
 5. Commit your changes and open a pull request.
+
+## The Development Container
+
+All development happens in a container, so nothing uses or changes the Python on your own computer.
+
+1. Install Docker, [Visual Studio Code](https://code.visualstudio.com/) and its [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
+2. Open the `poolcontrolpy` folder in VS Code. Press F1 and choose **Dev Containers: Reopen in Container**. The first time takes a few minutes.
+3. In a VS Code terminal, run `./scripts/validate.sh`. It should end with `RESULT   pass`.
+
+Python packages are kept inside the container, not in a `.venv` in the project folder. To use Claude Code, run `claude` and sign in. Its sign-in and settings are kept in the Docker volume `poolcontrolpy-claude-config`, so they survive a rebuild. The GitHub CLI's sign-in does not: run `gh auth login` again after a rebuild.
 
 ## Pull Request Guidelines
 

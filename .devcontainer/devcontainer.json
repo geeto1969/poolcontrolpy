@@ -1,34 +1,35 @@
 {
-	"name": "Miniconda (Python 3)",
-	"build": { 
-		"context": "..",
-		"dockerfile": "Dockerfile",
-		"args": {
-			"NODE_VERSION": "none"
-		}
+	"name": "poolcontrolpy",
+	"image": "mcr.microsoft.com/devcontainers/python:3-3.13-trixie",
+	"features": {
+		"ghcr.io/devcontainers/features/github-cli:1": {},
+		"ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
 	},
+	"remoteUser": "vscode",
+	"containerEnv": {
+		"UV_PROJECT_ENVIRONMENT": "/home/vscode/.venvs/poolcontrolpy",
+		"CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+	},
+	"mounts": [
+		"source=poolcontrolpy-claude-config,target=/home/vscode/.claude,type=volume"
+	],
+	"postCreateCommand": "bash .devcontainer/post-create.sh",
 	"customizations": {
 		"vscode": {
-			"settings": { 
-				"python.defaultInterpreterPath": "/opt/conda/bin/python",
-				"python.linting.enabled": true,
-				"python.linting.pylintEnabled": true,
-				"python.formatting.autopep8Path": "/usr/local/py-utils/bin/autopep8",
-				"python.formatting.blackPath": "/usr/local/py-utils/bin/black",
-				"python.formatting.yapfPath": "/usr/local/py-utils/bin/yapf",
-				"python.linting.banditPath": "/usr/local/py-utils/bin/bandit",
-				"python.linting.flake8Path": "/usr/local/py-utils/bin/flake8",
-				"python.linting.mypyPath": "/usr/local/py-utils/bin/mypy",
-				"python.linting.pycodestylePath": "/usr/local/py-utils/bin/pycodestyle",
-				"python.linting.pydocstylePath": "/usr/local/py-utils/bin/pydocstyle",
-				"python.linting.pylintPath": "/usr/local/py-utils/bin/pylint"
-			},
 			"extensions": [
 				"ms-python.python",
-				"ms-python.vscode-pylance"
-			]
+				"ms-python.vscode-pylance",
+				"charliermarsh.ruff",
+				"anthropic.claude-code",
+				"-ms-python.autopep8",
+				"-dbaeumer.vscode-eslint"
+			],
+			"settings": {
+				"python.defaultInterpreterPath": "/home/vscode/.venvs/poolcontrolpy/bin/python",
+				"[python]": {
+					"editor.defaultFormatter": "charliermarsh.ruff"
+				}
+			}
 		}
-	},
-	"postCreateCommand": "curl -LsSf https://astral.sh/uv/install.sh | sh",
-	"remoteUser": "vscode"
+	}
 }
