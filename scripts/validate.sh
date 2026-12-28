@@ -14,12 +14,21 @@ missing() { if [[ -n "${CI:-}" ]]; then fail "$1 is not installed"; else warn "$
 if ./scripts/check-visibility.sh; then pass "public/private marking and secret files"; else fail "public/private marking and secret files"; fi
 
 bad=0
+folders=(scripts)
+[[ ! -d .devcontainer ]] || folders+=(.devcontainer)
 while IFS= read -r -d '' script; do
     bash -n "$script" || bad=1
     if command -v shellcheck >/dev/null; then shellcheck --severity=warning "$script" || bad=1; fi
-done < <(find scripts -name '*.sh' -print0)
+done < <(find "${folders[@]}" -name '*.sh' -print0)
 command -v shellcheck >/dev/null || missing shellcheck "detailed shell script checks"
 if ((bad)); then fail "shell scripts"; else pass "shell scripts"; fi
+
+# On Windows, Git doesn't notice that a script may be run, and GitHub then can't run it.
+locked=""
+while read -r mode _ _ script; do
+    [[ "$mode" != 100644 || "$(head -c 2 "$script" 2>/dev/null)" != "#!" ]] || locked+=" $script"
+done < <(git ls-files --stage -- 'scripts/*.sh' 2>/dev/null) # if Git can't read them, the first check failed
+[[ -z "$locked" ]] || fail "Git has these scripts as not executable. Run: git add --chmod=+x$locked"
 
 if ! command -v uv >/dev/null; then
     missing uv "Python checks"

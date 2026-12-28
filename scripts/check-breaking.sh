@@ -5,7 +5,21 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
-tag="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null)" || { echo "No release to compare with yet."; exit 0; }
+no_release() { echo "No release to compare with yet."; exit 0; }
+# "No release" must mean that Git worked and found no version tag, or that there is no repository.
+if ! tags="$(git tag --list 'v[0-9]*' 2>&1)"; then
+    folder="$PWD"
+    until [[ -e "$folder/.git" || -z "$folder" ]]; do folder="${folder%/*}"; done
+    [[ -e "$folder/.git" ]] || no_release
+    echo "Git can't read this repository, so nothing was compared. Git says:"
+    echo "$tags"
+    exit 1
+fi
+[[ -n "$tags" ]] || no_release
+# A release made after this branch was started doesn't count.
+tags="$(git tag --list 'v[0-9]*' --merged HEAD)" || exit 1
+[[ -n "$tags" ]] || no_release
+tag="$(git describe --tags --abbrev=0 --match 'v[0-9]*')" || exit 1
 new="$(uv version --short)" || exit 1
 old="${tag#v}"
 

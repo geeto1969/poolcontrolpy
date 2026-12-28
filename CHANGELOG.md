@@ -4,6 +4,8 @@ Newest first.
 
 ## Unreleased
 
+- The check for secret files now fails when Git can't read the repository. Before, it passed without checking anything. The check for breaking changes had the same fault. Nothing changes for users (#7)
+- The development container has pre-commit, so the checks on each commit run there. Nothing changes for users (#7)
 - Development now happens in a container with Python 3.13 and uv, replacing an outdated one based on conda. Every tool has an exact version, so everyone gets the same environment. Nothing changes for users (#6)
 - This project's own rules for Claude moved to `.claude/rules/project.md`, with project template 1.4.0. Nothing changes for users (#5)
 - The pull request template has examples that fit a Python library. Nothing changes for users (#4)

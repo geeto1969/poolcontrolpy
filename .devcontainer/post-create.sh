@@ -17,4 +17,24 @@ sudo chown "$(id -u):$(id -g)" "$CLAUDE_CONFIG_DIR"
 # work in a folder owned by someone else. Trust this one folder.
 sudo git config --system --add safe.directory "$PWD"
 
-uv sync --locked
+# Docker Desktop on Windows remembers which Linux user created a file. If that was
+# root, in another container, nothing can be created here.
+if [[ ! -w . ]]; then
+    echo "ERROR    $(id -un) can't create files in this folder, because another user owns it. To fix that, run:" >&2
+    echo "         sudo chown -R $(id -un) . && bash .devcontainer/post-create.sh" >&2
+    exit 1
+fi
+
+# A new project has no uv.lock yet, so create it. After that, use exactly what it lists.
+if [[ -f uv.lock ]]; then uv sync --locked; else uv sync; fi
+
+# Turn on the checks that run on each commit. This also replaces a hook installed on
+# Windows, which can't run here. It needs sudo because pre-commit changes the hook's
+# permissions, and on Windows the hook appears to belong to root.
+if [[ ! -e .git ]]; then
+    echo "WARNING  no Git repository yet. After 'git init', run: pre-commit install"
+elif ! command -v pre-commit >/dev/null; then
+    echo "WARNING  pre-commit is not in .devcontainer/Dockerfile, so no checks run on commit here."
+else
+    sudo env "PATH=$PATH" pre-commit install
+fi

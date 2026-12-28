@@ -23,6 +23,9 @@ Visibility: public
 
 ## Python
 
+- Run Python, uv and the tests only in the development container (`.devcontainer/`), on a local Docker such as Docker Desktop. Never run them directly on a computer, or on a machine that runs live services.
+- Outside the container (`echo "$UV_PROJECT_ENVIRONMENT"` prints nothing) you may read and edit files. Leave the Python checks to the container or GitHub Actions, and say that you did not run them.
+- Never give the container access to Docker itself, such as its socket. That would let it control every other container.
 - Use uv for everything: `uv add NAME`, `uv run pytest`, `uv run ruff check`. Never edit `uv.lock` by hand.
 - Support Python 3.11 and newer. GitHub also tests the oldest version in `pyproject.toml`.
 - Other people install this. Merging a new version number publishes it to PyPI, and a published version can never be replaced. Change the number only when Kevin wants a release, and give the reason in the pull request.

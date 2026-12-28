@@ -26,7 +26,16 @@ if [[ "${1:-}" == "--actual" ]]; then
     fi
 fi
 
-git rev-parse --git-dir >/dev/null 2>&1 || exit "$failed"
+# Without a repository there is nothing more to check. But if there is a .git here or
+# in a folder above, and Git can't read it, nothing below would be checked: fail.
+if ! problem="$(git ls-files 2>&1 >/dev/null)"; then
+    folder="$PWD"
+    until [[ -e "$folder/.git" || -z "$folder" ]]; do folder="${folder%/*}"; done
+    [[ -e "$folder/.git" ]] || exit "$failed"
+    fail "Git can't read this repository, so its files were not checked. Git says:"
+    echo "$problem" >&2
+    exit 1
+fi
 
 # Files that are never allowed, public or private.
 while IFS= read -r -d '' file; do
@@ -56,7 +65,9 @@ done < <(git ls-files -z)
 
 # In a public project the history matters too, because anyone can read it.
 if [[ "$marking" == "public" || "${2:-}" == "public" ]]; then
-    if [[ -n "$(git log --all --format=%h -- 'secrets.sops.env' '**/secrets.sops.env' 2>/dev/null)" ]]; then
+    if ! found="$(git log --all --format=%h -- 'secrets.sops.env' '**/secrets.sops.env')"; then
+        fail "Git can't read this repository's history, so it was not checked."
+    elif [[ -n "$found" ]]; then
         fail "secrets.sops.env is in this repository's history. Do not publish it; start a new repository."
     fi
 fi

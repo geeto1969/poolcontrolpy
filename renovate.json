@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "docker:pinDigests"],
+  "extends": ["config:recommended", "docker:pinDigests", "customManagers:dockerfileVersions"],
   "minimumReleaseAge": "3 days",
   "pre-commit": { "enabled": true },
   "labels": ["update"],
@@ -8,7 +8,7 @@
     {
       "description": "These registries don't publish release dates, so a waiting period would hold updates forever",
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/**", "cr.agentgateway.dev/**"],
+      "matchPackageNames": ["ghcr.io/**", "cr.agentgateway.dev/**", "mcr.microsoft.com/**"],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
@@ -22,6 +22,12 @@
       "matchPackageNames": ["postgres"],
       "matchUpdateTypes": ["major"],
       "enabled": false
+    },
+    {
+      "description": "The development container's tools come together, once a month",
+      "matchFileNames": [".devcontainer/**"],
+      "groupName": "development container",
+      "extends": ["schedule:monthly"]
     }
   ]
 }
