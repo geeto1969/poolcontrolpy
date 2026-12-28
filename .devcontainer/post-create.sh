@@ -7,11 +7,18 @@
 # - CLAUDE_CONFIG_DIR also puts .claude.json in the volume. Without it, part of
 #   Claude Code's sign-in is lost on a rebuild.
 # - DISABLE_AUTOUPDATER keeps Claude Code at the version set in the Dockerfile.
+# - The GIT_CONFIG_ variables are Git settings that win over every file. The first, an
+#   empty helper, makes Git forget any credential helper copied from your computer. The
+#   second uses the GitHub CLI's sign-in for github.com. The last two use HTTPS where an
+#   address asks for SSH. They are not in ~/.gitconfig, because VS Code copies your
+#   computer's file there, with your name and email.
+# - SSH_AUTH_SOCK is empty so that programs don't find your computer's SSH agent. That
+#   only hides it, so check-sign-ins.sh looks for it each time VS Code connects.
 # - Extensions with a minus sign are ones the image adds and this project leaves out.
 set -euo pipefail
 
-# Docker can create a new volume owned by root.
-sudo chown "$(id -u):$(id -g)" "$CLAUDE_CONFIG_DIR"
+# Docker can create a new volume owned by root, and also the folder above it.
+sudo chown "$(id -u):$(id -g)" "$CLAUDE_CONFIG_DIR" ~/.config ~/.config/gh
 
 # On Windows, the project folder appears to belong to root, and Git refuses to
 # work in a folder owned by someone else. Trust this one folder.

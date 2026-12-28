@@ -69,7 +69,9 @@ All development happens in a container, so nothing uses or changes the Python on
 
 Commit inside the container too, because the checks that run on each commit are installed there. The first commit takes about a minute longer.
 
-Python packages are kept inside the container, not in a `.venv` in the project folder. To use Claude Code, run `claude` and sign in. Its sign-in and settings are kept in the Docker volume `poolcontrolpy-claude-config`, so they survive a rebuild. The GitHub CLI's sign-in does not: run `gh auth login` again after a rebuild.
+Python packages are kept inside the container, not in a `.venv` in the project folder. To use Claude Code, run `claude` and sign in. Its sign-in and settings are kept in the Docker volume `poolcontrolpy-claude-config`, so they survive a rebuild.
+
+To use GitHub, run `gh auth login` in the container once, and paste a fine-grained token that reaches only the repositories you need. Git uses the same sign-in. It is kept in the Docker volume `poolcontrolpy-gh-config`, so it survives a rebuild too. Set up your computer first, as [new-computer.md](https://github.com/geeto1969/poolcontrolpy/blob/main/.devcontainer/new-computer.md) explains: otherwise programs in the container may be able to use your own SSH keys and GitHub login. A check warns about that each time VS Code connects.
 
 `.devcontainer/Dockerfile` sets the exact version of each tool, and `uv.lock` those of the Python packages, so everyone gets the same ones. After a version in the Dockerfile changes, press F1 and choose **Dev Containers: Rebuild Container**.
 

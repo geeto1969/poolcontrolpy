@@ -4,6 +4,7 @@ Newest first.
 
 ## Unreleased
 
+- The GitHub sign-in in the development container survives a rebuild. The container hides the computer's SSH keys, and warns if programs in it can still use them or the computer's GitHub login. This comes with project template 1.6.0. Nothing changes for users
 - The check for secret files now fails when Git can't read the repository. Before, it passed without checking anything. The check for breaking changes had the same fault. Nothing changes for users (#7)
 - The development container has pre-commit, so the checks on each commit run there. Nothing changes for users (#7)
 - Development now happens in a container with Python 3.13 and uv, replacing an outdated one based on conda. Every tool has an exact version, so everyone gets the same environment. Nothing changes for users (#6)

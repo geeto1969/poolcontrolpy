@@ -7,12 +7,26 @@
 	"containerEnv": {
 		"UV_PROJECT_ENVIRONMENT": "/home/vscode/.venvs/poolcontrolpy",
 		"CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
-		"DISABLE_AUTOUPDATER": "1"
+		"DISABLE_AUTOUPDATER": "1",
+		"GIT_CONFIG_COUNT": "4",
+		"GIT_CONFIG_KEY_0": "credential.helper",
+		"GIT_CONFIG_VALUE_0": "",
+		"GIT_CONFIG_KEY_1": "credential.https://github.com.helper",
+		"GIT_CONFIG_VALUE_1": "!gh auth git-credential",
+		"GIT_CONFIG_KEY_2": "url.https://github.com/.insteadOf",
+		"GIT_CONFIG_VALUE_2": "git@github.com:",
+		"GIT_CONFIG_KEY_3": "url.https://github.com/.insteadOf",
+		"GIT_CONFIG_VALUE_3": "ssh://git@github.com/"
+	},
+	"remoteEnv": {
+		"SSH_AUTH_SOCK": ""
 	},
 	"mounts": [
-		"source=poolcontrolpy-claude-config,target=/home/vscode/.claude,type=volume"
+		"source=poolcontrolpy-claude-config,target=/home/vscode/.claude,type=volume",
+		"source=poolcontrolpy-gh-config,target=/home/vscode/.config/gh,type=volume"
 	],
 	"postCreateCommand": "bash .devcontainer/post-create.sh",
+	"postAttachCommand": "bash .devcontainer/check-sign-ins.sh",
 	"customizations": {
 		"vscode": {
 			"extensions": [
