@@ -37,6 +37,10 @@ docs = { requires-python = ">=3.13" } # older versions get a docutils with known
 testpaths = ["tests"]
 asyncio_mode = "auto"
 
+[tool.ruff.lint]
+# On Windows, Docker shows every file as executable, so this rule is always wrong there.
+ignore = ["EXE002"]
+
 [tool.ruff.lint.per-file-ignores]
 # The tests catch every exception on purpose, and read a small sample file.
 "tests/*" = ["ASYNC230", "BLE001"]
