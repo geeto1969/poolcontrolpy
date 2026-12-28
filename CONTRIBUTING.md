@@ -69,6 +69,8 @@ All development happens in a container, so nothing uses or changes the Python on
 
 Python packages are kept inside the container, not in a `.venv` in the project folder. To use Claude Code, run `claude` and sign in. Its sign-in and settings are kept in the Docker volume `poolcontrolpy-claude-config`, so they survive a rebuild. The GitHub CLI's sign-in does not: run `gh auth login` again after a rebuild.
 
+`.devcontainer/Dockerfile` sets the exact version of each tool, and `uv.lock` those of the Python packages, so everyone gets the same ones. To update a tool, change its version in the Dockerfile, then press F1 and choose **Dev Containers: Rebuild Container**.
+
 ## Pull Request Guidelines
 
 Before you submit a pull request, check that it meets these guidelines:

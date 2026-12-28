@@ -1,14 +1,13 @@
 {
 	"name": "poolcontrolpy",
-	"image": "mcr.microsoft.com/devcontainers/python:3-3.13-trixie",
-	"features": {
-		"ghcr.io/devcontainers/features/github-cli:1": {},
-		"ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+	"build": {
+		"dockerfile": "Dockerfile"
 	},
 	"remoteUser": "vscode",
 	"containerEnv": {
 		"UV_PROJECT_ENVIRONMENT": "/home/vscode/.venvs/poolcontrolpy",
-		"CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+		"CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+		"DISABLE_AUTOUPDATER": "1"
 	},
 	"mounts": [
 		"source=poolcontrolpy-claude-config,target=/home/vscode/.claude,type=volume"
