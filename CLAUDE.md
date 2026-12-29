@@ -9,6 +9,7 @@ Visibility: public
 - Anyone can read this repository. Never add `secrets.sops.env`, real hostnames, IP addresses, home details or personal data, even encrypted.
 - Do not change the `Visibility:` line. Kevin changes it, by running `copier update`.
 - Work on a branch and open a pull request. Never merge it; Kevin merges.
+- As soon as Kevin says that a pull request is merged, and before the next step, delete its branch as `/prepare-change` describes under "After merging". Don't ask first, but keep the branch if anything in it is not in `main`.
 - Before any change beyond a small documentation fix, run the `prepare-change` skill yourself, as soon as Kevin has agreed to the work and before editing a file. Don't wait for him to type it. If the change isn't routine, show him the plan and wait for his approval.
 - Never ask for, print or write a real password, token or key.
 - GitHub issues are the backlog: every later task, open question and known problem is an issue, in the repository where the change will be made. Check for an existing issue first. Label it `waiting` if it depends on a date or an event.

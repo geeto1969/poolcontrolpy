@@ -12,7 +12,7 @@ None. Anything closed, turned off or worked around for safety is listed here, wi
 
 - A Python library for reading a [nodejs-poolController](https://github.com/tagyoureit/nodejs-poolController). It can check the connection and fetch the configuration.
 - Merging a new version number publishes it. [PyPI](https://pypi.org/project/poolcontrolpy/) shows the latest published version, and [CHANGELOG.md](CHANGELOG.md) says what changed.
-- It uses uv and version 1.8.0 of the shared project template.
+- It uses uv and version 1.9.0 of the shared project template.
 - Development happens in a container, separate from Python on the computer itself. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to open it and sign in to GitHub there. The sign-in survives a rebuild, and a check warns if programs in the container can use the computer's own SSH keys or GitHub login.
 - [CONTRIBUTING.md](CONTRIBUTING.md) also explains releases and their one-time setup, which was done on 2026-12-27.
 
