@@ -2,6 +2,7 @@ name: checks
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited] # edited: the description is checked too
   push:
     branches: [main]
   public: # runs the moment a private repository is made public
@@ -50,3 +51,10 @@ jobs:
         run: |
           oldest="$(sed -nE 's/^requires-python = ">=([0-9.]+).*/\1/p' pyproject.toml)"
           uv run --isolated --locked --python "${oldest:?no oldest version in pyproject.toml}" pytest -q
+
+      - name: The pull request says whether it affects the architecture page (private projects)
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && hashFiles('scripts/check-architecture-page.sh') != '' }}
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: ./scripts/check-architecture-page.sh --answer

@@ -9,10 +9,12 @@ Visibility: public
 - Anyone can read this repository. Never add `secrets.sops.env`, real hostnames, IP addresses, home details or personal data, even encrypted.
 - Do not change the `Visibility:` line. Kevin changes it, by running `copier update`.
 - Work on a branch and open a pull request. Never merge it; Kevin merges.
+- Before any change beyond a small documentation fix, run the `prepare-change` skill yourself, as soon as Kevin has agreed to the work and before editing a file. Don't wait for him to type it. If the change isn't routine, show him the plan and wait for his approval.
 - Never ask for, print or write a real password, token or key.
 - GitHub issues are the backlog: every later task, open question and known problem is an issue, in the repository where the change will be made. Check for an existing issue first. Label it `waiting` if it depends on a date or an event.
 - Issue statuses show where work stands. Todo means Kevin has chosen it to do next: only he sets it. Never assign an issue to a person, because GitHub then moves it from Backlog to Todo.
 - Never close an issue, or set it to Done, Not planned or Duplicate, unless Kevin has said so in this conversation. His saying that the finished work works is enough. Issues you create only for testing are the exception.
+- In a pull request or commit message, never write "close", "fix" or "resolve", in any form, before an issue number, not even in a longer sentence such as "don't close" or "close later". GitHub ignores the rest of the sentence and may close the issue on merging. Link it with `Refs #N`.
 - `STATUS.md` describes only the present: current state, temporary measures, work in progress, and a link to the Todo list. Say what each linked issue or pull request is, not just its number. Never write the same thing up in both.
 - `docs/decisions/` explains past choices. Read the relevant record before reversing one.
 - This project's own rules are in `.claude/rules/project.md`. Add new ones there. This file and the skills come from the template, and lines added to them conflict with its updates.

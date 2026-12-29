@@ -1,6 +1,6 @@
 ---
 name: prepare-change
-description: Plan a change and open its pull request with risk, testing and rollback. Use before starting any change beyond a small documentation fix.
+description: Plan a change and open its pull request with risk, testing and rollback. Run it yourself, without being asked, once Kevin has agreed to any change beyond a small documentation fix and before editing a file.
 ---
 1. Find or draft the GitHub issue. State the goal in one sentence. Once Kevin has agreed to the work, set the issue to In progress as `/start-work` describes, if it isn't already.
 2. Classify the change as routine, standard or high risk, using `.github/pull_request_template.md`. When unsure, pick the higher one.
@@ -15,15 +15,13 @@ description: Plan a change and open its pull request with risk, testing and roll
 
    Never write that a deploy has happened. Put anything Kevin must do after merging in the pull request, under "After merging". Later tasks and known problems are issues, not text in `STATUS.md`.
 9. Fill in every section of the pull request template. Paste real command output as evidence. List new variable names without values.
-10. Choose the word that links the issue:
-    - `Closes #N` only if merging finishes the work, such as documentation. GitHub then sets In review, and Done when Kevin merges.
-    - `Refs #N` if it still needs a deploy or a check. The issue stays In progress. Don't write "closes", "fixes" or "resolves" with its number anywhere in the pull request or its commit messages, because GitHub would close it on merging.
+10. Link the issue with `Refs #N`, never with a word that closes it. `CLAUDE.md` says why. The issue stays In progress until Kevin says it can be closed.
 11. Open the pull request. Add its number to the `CHANGELOG.md` line and push that too. Do not merge it.
 
-## After merging, for `Refs`
+## After merging
 
-1. Wait for Kevin to say that it works. Merging or deploying alone is not enough.
-2. If everything in the issue is done, add a short comment saying what was checked and by whom, then close the issue. If something is left, say what, and leave it In progress.
+1. Wait for Kevin to say that it works. Merging or deploying alone is not enough. If merging finished the work, such as documentation, ask him whether the issue can be closed.
+2. If everything in the issue is done and Kevin has agreed to close it, add a short comment saying what was checked and by whom, then close the issue. If something is left, say what, and leave it In progress.
 
    ```bash
    gh api 'repos/{owner}/{repo}/issues/N/comments' -f body="Checked: ..."
