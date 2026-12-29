@@ -46,6 +46,7 @@ Then ask which one to start. Todo means Kevin has chosen it to do next. If Todo 
    ```
 
 5. Report any temporary measures and failed checks. Then summarize the issue: its goal, what is known, where it stopped, and what you would do first. Ask Kevin to agree before changing any file.
+6. Once he agrees, continue with the `prepare-change` skill yourself, unless it is only a small documentation fix. Don't ask him to type it.
 
 ## If statuses don't work
 

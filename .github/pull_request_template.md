@@ -1,6 +1,6 @@
 ## What and why
 
-Linked issue: `Closes #N` only if merging finishes it. `Refs #N` if it still needs a release or a check.
+Linked issue: `Refs #N`, or none. Don't use a word that closes it: `CLAUDE.md` says why.
 
 ## Type
 
