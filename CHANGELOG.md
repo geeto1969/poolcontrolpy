@@ -4,7 +4,7 @@ Newest first.
 
 ## Unreleased
 
-- Merging a pull request no longer closes an issue by accident: Claude links issues only in a way that can't close them, and asks before closing one. It also plans each change before editing files, without being asked. This comes with project template 1.8.0. Nothing changes for users
+- Merging a pull request no longer closes an issue by accident: Claude links issues only in a way that can't close them, and asks before closing one. It also plans each change before editing files, without being asked. This comes with project template 1.8.0. Nothing changes for users (#12)
 - The GitHub sign-in in the development container survives a rebuild. The container hides the computer's SSH keys, and warns if programs in it can still use them or the computer's GitHub login. This comes with project template 1.6.0. Nothing changes for users (#10)
 - The check for secret files now fails when Git can't read the repository. Before, it passed without checking anything. The check for breaking changes had the same fault. Nothing changes for users (#7)
 - The development container has pre-commit, so the checks on each commit run there. Nothing changes for users (#7)
