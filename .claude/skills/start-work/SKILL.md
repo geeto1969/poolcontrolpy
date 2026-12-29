@@ -8,7 +8,7 @@ Kevin may give an issue number. Without one, change nothing: read and report onl
 ## Always
 
 1. Read `STATUS.md` and the top of `CHANGELOG.md`.
-2. Run `git status`, `git branch --all` and `git log --oneline -15`. Note uncommitted work and unmerged branches.
+2. Run `git fetch --prune`, `git status`, `git branch --all` and `git log --oneline -15`. Note uncommitted work and unmerged branches. Then run `git branch --all --merged origin/main`: apart from `main` itself, it lists merged branches that are still there. A new branch without commits is listed too.
 3. List the open pull requests with `gh pr list`, and the open issues with their status and labels:
 
    ```bash
@@ -30,7 +30,7 @@ Report in under 20 lines, in this order. Say "none" for an empty group, and "not
 1. Anything under "Temporary measures" in `STATUS.md`.
 2. Open issues labelled `accepted-risk`, by number and title.
 3. Issues In progress, here and in other repositories. Then In review, then Todo.
-4. Unfinished work without an issue, failed checks, and anything that contradicts `STATUS.md`.
+4. Unfinished work without an issue, merged branches that are still there, failed checks, and anything that contradicts `STATUS.md`.
 
 Then ask which one to start. Todo means Kevin has chosen it to do next. If Todo is empty, say so; you may suggest a Backlog issue, but never set Todo yourself. Change nothing until he chooses. Then follow the steps below for that issue.
 
@@ -45,7 +45,7 @@ Then ask which one to start. Todo means Kevin has chosen it to do next. If Todo 
    gh api -X PATCH 'repos/{owner}/{repo}/issues/N' -f status="In progress" --jq .status.name
    ```
 
-5. Report any temporary measures and failed checks. Then summarize the issue: its goal, what is known, where it stopped, and what you would do first. Ask Kevin to agree before changing any file.
+5. Report any temporary measures, merged branches that are still there, and failed checks. Then summarize the issue: its goal, what is known, where it stopped, and what you would do first. Ask Kevin to agree before changing any file.
 6. Once he agrees, continue with the `prepare-change` skill yourself, unless it is only a small documentation fix. Don't ask him to type it.
 
 ## If statuses don't work
