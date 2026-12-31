@@ -4,7 +4,7 @@ Newest first.
 
 ## Unreleased
 
-- The Python checks in `./scripts/validate.sh` run only in the development container and on GitHub. Anywhere else, they are skipped with a warning, so the project's code no longer runs directly on a computer. Claude also ticks the to-dos in an issue as they are done. This comes with project template 1.10.1. Nothing changes for users
+- The Python checks in `./scripts/validate.sh` run only in the development container and on GitHub. Anywhere else, they are skipped with a warning, so the project's code no longer runs directly on a computer. Claude also ticks the to-dos in an issue as they are done. This comes with project template 1.10.1. Nothing changes for users (#15)
 - Claude deletes a branch by itself once it is merged, after checking that everything in it is in `main`. This comes with project template 1.9.0. Nothing changes for users (#13)
 - Merging a pull request no longer closes an issue by accident: Claude links issues only in a way that can't close them, and asks before closing one. It also plans each change before editing files, without being asked. This comes with project template 1.8.0. Nothing changes for users (#12)
 - The GitHub sign-in in the development container survives a rebuild. The container hides the computer's SSH keys, and warns if programs in it can still use them or the computer's GitHub login. This comes with project template 1.6.0. Nothing changes for users (#10)
