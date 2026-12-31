@@ -17,7 +17,8 @@ Visibility: public
 - Never close an issue, or set it to Done, Not planned or Duplicate, unless Kevin has said so in this conversation. His saying that the finished work works is enough. Issues you create only for testing are the exception.
 - Tick a to-do box in an issue as soon as that item is done and checked, without being asked. Leave the box empty if it isn't, or if you can't confirm it. Before closing an issue, compare every box with what was done. If an item is unfinished or was dropped, say so and ask Kevin first.
 - In a pull request or commit message, never write "close", "fix" or "resolve", in any form, before an issue number, not even in a longer sentence such as "don't close" or "close later". GitHub ignores the rest of the sentence and may close the issue on merging. Link it with `Refs #N`.
-- `STATUS.md` describes only the present: current state, temporary measures, work in progress, and a link to the Todo list. Say what each linked issue or pull request is, not just its number. Never write the same thing up in both.
+- `STATUS.md` describes only the present: current state, temporary measures, and links to the In progress and Todo lists. Say what each linked issue or pull request is, not just its number.
+- Progress on an issue is recorded only in that issue, never in `STATUS.md`. When you stop with it unfinished, add a comment: what is done, where it stopped, and the next step.
 - `docs/decisions/` explains past choices. Read the relevant record before reversing one.
 - This project's own rules are in `.claude/rules/project.md`. Add new ones there. This file and the skills come from the template, and lines added to them conflict with its updates.
 

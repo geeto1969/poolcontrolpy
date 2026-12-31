@@ -13,10 +13,24 @@ description: Plan a change and open its pull request with risk, testing and roll
    - `STATUS.md`: the date, and how things will stand once this change is live. Keep it under one page and write for someone who has forgotten everything.
    - `CHANGELOG.md`: one line on what changed and why it matters. Add the pull request number once it is open.
 
-   Never write that a deploy has happened. Put anything Kevin must do after merging in the pull request, under "After merging". Later tasks and known problems are issues, not text in `STATUS.md`.
+   Never write that a deploy has happened. Put anything Kevin must do after merging in the pull request, under "After merging". Work in progress, later tasks and known problems are in issues, not in `STATUS.md`.
 9. Fill in every section of the pull request template. Paste real command output as evidence. List new variable names without values.
 10. Link the issue with `Refs #N`, never with a word that closes it. `CLAUDE.md` says why. The issue stays In progress until Kevin says it can be closed.
 11. Open the pull request. Add its number to the `CHANGELOG.md` line and push that too. Do not merge it.
+12. After the last push, read GitHub's test results and tell Kevin what they are. Don't use `gh pr checks`: the kind of token used here can't read it. These commands work, also with an old `gh`. The first lists the runs for exactly this commit, newest first. Repeat it until each says `completed`. A new run can take a few seconds to appear, so an empty list is not a pass:
+
+    ```bash
+    gh api -X GET 'repos/{owner}/{repo}/actions/runs' -f head_sha="$(git rev-parse HEAD)" --jq '.workflow_runs[] | "\(.id)\t\(.name)\t\(.status)\t\(.conclusion)"'
+    ```
+
+    If one says `failure`, find the failed job, then read the end of its log:
+
+    ```bash
+    gh api 'repos/{owner}/{repo}/actions/runs/RUN_ID/jobs' --jq '.jobs[] | "\(.id)\t\(.name)\t\(.conclusion)"'
+    gh api 'repos/{owner}/{repo}/actions/jobs/JOB_ID/logs' | tail -n 60
+    ```
+
+    If GitHub refuses these too, say that you could not read the results, and ask Kevin to look at the pull request page.
 
 ## After merging
 
