@@ -14,7 +14,7 @@ A finished change already updated `STATUS.md` and `CHANGELOG.md` in its own pull
 
 4. Open an issue for each new problem, open question or later task. Check for an existing one first. Label it `waiting` if it depends on a date or an event. Don't assign it to anyone, and leave it in Backlog.
 5. If there is nothing new to record in the files, say so, skip to step 10 and do not open a pull request.
-6. Update `STATUS.md`: date, temporary measures, current state, work in progress. Keep it under one page and write for someone who has forgotten everything. Say that something is live, failed or was rolled back only if Kevin confirmed it.
+6. Update `STATUS.md`: date, temporary measures, current state. Work in progress belongs in the comment from step 3, not here. Keep it under one page and write for someone who has forgotten everything. Say that something is live, failed or was rolled back only if Kevin confirmed it.
 7. Add a line to `CHANGELOG.md` only for a merged change that is missing.
 8. If a hard-to-reverse choice was made and not recorded, use the `record-decision` skill.
 9. Commit on a branch, never on `main`. If the work belongs to an open pull request, use its branch. Ask before pushing.

@@ -29,7 +29,12 @@ Report in under 20 lines, in this order. Say "none" for an empty group, and "not
 
 1. Anything under "Temporary measures" in `STATUS.md`.
 2. Open issues labelled `accepted-risk`, by number and title.
-3. Issues In progress, here and in other repositories. Then In review, then Todo.
+3. Issues In progress, here and in other repositories. Then In review, then Todo. For each one In progress here, say in one line where it stands, from its latest comment:
+
+   ```bash
+   gh api 'repos/{owner}/{repo}/issues/N/comments?per_page=100' --jq '.[-1].body // "no comments"'
+   ```
+
 4. Unfinished work without an issue, merged branches that are still there, failed checks, and anything that contradicts `STATUS.md`.
 
 Then ask which one to start. Todo means Kevin has chosen it to do next. If Todo is empty, say so; you may suggest a Backlog issue, but never set Todo yourself. Change nothing until he chooses. Then follow the steps below for that issue.
