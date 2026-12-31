@@ -29,7 +29,14 @@ description: Plan a change and open its pull request with risk, testing and roll
 
    GitHub normally deletes its own copy. If `git branch --remotes` still shows `origin/BRANCH`, check that copy in the same way, then run `git push origin --delete BRANCH`. If a check or command fails, keep the branch and tell Kevin what is not in `main`. Never force it with `git branch -D`.
 2. Wait for Kevin to say that it works. Merging or deploying alone is not enough. If merging finished the work, such as documentation, ask him whether the issue can be closed.
-3. If everything in the issue is done and Kevin has agreed to close it, add a short comment saying what was checked and by whom, then close the issue. If something is left, say what, and leave it In progress.
+3. Compare the issue's to-do boxes with what was done, and tick what is done and checked. If an item is unfinished or was dropped, leave its box empty, tell Kevin which one and why, and ask before closing the issue. To tick a box, save the issue's current text to a temporary file, change only `[ ]` to `[x]` on that line, and send it back:
+
+   ```bash
+   gh api 'repos/{owner}/{repo}/issues/N' --jq .body > FILE
+   gh api -X PATCH 'repos/{owner}/{repo}/issues/N' -f body="$(cat FILE)" --jq .body
+   ```
+
+4. If everything in the issue is done and Kevin has agreed to close it, add a short comment saying what was checked and by whom, then close the issue. If something is left, say what, and leave it In progress.
 
    ```bash
    gh api 'repos/{owner}/{repo}/issues/N/comments' -f body="Checked: ..."
