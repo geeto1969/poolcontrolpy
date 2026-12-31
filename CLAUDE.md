@@ -15,6 +15,7 @@ Visibility: public
 - GitHub issues are the backlog: every later task, open question and known problem is an issue, in the repository where the change will be made. Check for an existing issue first. Label it `waiting` if it depends on a date or an event.
 - Issue statuses show where work stands. Todo means Kevin has chosen it to do next: only he sets it. Never assign an issue to a person, because GitHub then moves it from Backlog to Todo.
 - Never close an issue, or set it to Done, Not planned or Duplicate, unless Kevin has said so in this conversation. His saying that the finished work works is enough. Issues you create only for testing are the exception.
+- Tick a to-do box in an issue as soon as that item is done and checked, without being asked. Leave the box empty if it isn't, or if you can't confirm it. Before closing an issue, compare every box with what was done. If an item is unfinished or was dropped, say so and ask Kevin first.
 - In a pull request or commit message, never write "close", "fix" or "resolve", in any form, before an issue number, not even in a longer sentence such as "don't close" or "close later". GitHub ignores the rest of the sentence and may close the issue on merging. Link it with `Refs #N`.
 - `STATUS.md` describes only the present: current state, temporary measures, work in progress, and a link to the Todo list. Say what each linked issue or pull request is, not just its number. Never write the same thing up in both.
 - `docs/decisions/` explains past choices. Read the relevant record before reversing one.
@@ -27,7 +28,7 @@ Visibility: public
 ## Python
 
 - Run Python, uv and the tests only in the development container (`.devcontainer/`), on a local Docker such as Docker Desktop. Never run them directly on a computer, or on a machine that runs live services.
-- Outside the container (`echo "$UV_PROJECT_ENVIRONMENT"` prints nothing) you may read and edit files. Leave the Python checks to the container or GitHub Actions, and say that you did not run them.
+- Outside the container (`echo "$UV_PROJECT_ENVIRONMENT"` prints nothing) you may read and edit files. `./scripts/validate.sh` skips the Python checks there, with a warning. Leave them to the container or GitHub Actions, and say that you did not run them.
 - Never give the container access to Docker itself, such as its socket. That would let it control every other container.
 - In the container, use only the GitHub CLI's own sign-in. Never look for or use the computer's SSH agent or GitHub login. If `bash .devcontainer/check-sign-ins.sh` warns, tell Kevin.
 - Use uv for everything: `uv add NAME`, `uv run pytest`, `uv run ruff check`. Never edit `uv.lock` by hand.

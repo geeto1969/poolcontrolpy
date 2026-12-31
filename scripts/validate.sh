@@ -30,7 +30,11 @@ while read -r mode _ _ script; do
 done < <(git ls-files --stage -- 'scripts/*.sh' 2>/dev/null) # if Git can't read them, the first check failed
 [[ -z "$locked" ]] || fail "Git has these scripts as not executable. Run: git add --chmod=+x$locked"
 
-if ! command -v uv >/dev/null; then
+# The container sets UV_PROJECT_ENVIRONMENT, and GitHub sets CI. Anywhere else, the
+# project's code must not run, and uv would create a .venv folder here.
+if [[ -z "${UV_PROJECT_ENVIRONMENT:-}${CI:-}" ]]; then
+    warn "not in the development container; skipped: Python checks. Run this there, or leave them to GitHub"
+elif ! command -v uv >/dev/null; then
     missing uv "Python checks"
 else
     # Shows the details only when something is wrong.
