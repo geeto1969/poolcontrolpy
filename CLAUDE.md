@@ -20,6 +20,8 @@ Visibility: public
 - `STATUS.md` describes only the present: current state, temporary measures, and links to the In progress and Todo lists. Say what each linked issue or pull request is, not just its number.
 - Progress on an issue is recorded only in that issue, never in `STATUS.md`. When you stop with it unfinished, add a comment: what is done, where it stopped, and the next step.
 - `docs/decisions/` explains past choices. Read the relevant record before reversing one.
+- `docs/requirements.md` says what the project must do, what it won't do and how we know it works. `docs/design.md` says how it works now. Both are optional. If they exist, a pull request that changes what they describe also updates them. Keep people's names and confidential details out.
+- If Kevin starts with one larger planning document, split it: requirements and design into those files, choices into `docs/decisions/`, and tasks, open questions and rollout steps into issues. Show him where each part went before deleting the original.
 - This project's own rules are in `.claude/rules/project.md`. Add new ones there. This file and the skills come from the template, and lines added to them conflict with its updates.
 
 ## Commands

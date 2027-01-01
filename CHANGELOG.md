@@ -4,6 +4,7 @@ Newest first.
 
 ## Unreleased
 
+- There is now a fixed place for planning documents: `docs/requirements.md` and `docs/design.md`, both optional. The instructions for setting up a computer explain how to work in Ubuntu on Windows. This comes with project template 1.12.0. Nothing changes for users (#NN)
 - Progress on an issue is now recorded only in the issue, so `STATUS.md` no longer goes out of date. Claude reads test results from GitHub in a way its token allows. This comes with project template 1.11.0. Nothing changes for users (#16)
 - The Python checks in `./scripts/validate.sh` run only in the development container and on GitHub. Anywhere else, they are skipped with a warning, so the project's code no longer runs directly on a computer. Claude also ticks the to-dos in an issue as they are done. This comes with project template 1.10.1. Nothing changes for users (#15)
 - Claude deletes a branch by itself once it is merged, after checking that everything in it is in `main`. This comes with project template 1.9.0. Nothing changes for users (#13)

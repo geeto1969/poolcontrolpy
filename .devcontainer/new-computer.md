@@ -6,6 +6,27 @@ By default, VS Code shares the computer's SSH keys and GitHub login with every c
 
 **What protects your GitHub account is step 4, replacing the saved login.** The VS Code settings in step 1 don't: with all three in place, VS Code still hands the saved login to any program in the container that asks for it.
 
+## On Windows: work in Ubuntu
+
+WSL 2 is the part of Windows that runs Linux. Ubuntu is the Linux used here. Keep new projects in Ubuntu's own folders, such as `~/src`: files there are faster in a container, and scripts stay runnable. Projects that are already in a Windows folder can stay there.
+
+1. In the Windows command prompt, run `wsl --list --verbose`. It should list `Ubuntu` with version 2. If it doesn't, run `wsl --install -d Ubuntu`, and restart Windows if it asks.
+2. In Docker Desktop, under Settings, Resources, WSL integration, turn on **Ubuntu** and apply.
+3. In the Windows command prompt, run `wsl -d Ubuntu`. Everything from here on is in Ubuntu. First run `cd ~`, because Ubuntu may open in a Windows folder.
+4. Run `docker version`. It should show a part called `Server`.
+5. Ubuntu doesn't know the name and email that Git uses in Windows. Set them before you create a container, which copies them:
+
+   ```bash
+   git config --global user.name "YOUR NAME"
+   git config --global user.email "YOUR EMAIL"
+   ```
+
+6. Install the [GitHub CLI](https://github.com/cli/cli/blob/trunk/docs/install_linux.md), the program `gh`. You sign in with it in step 5 below.
+
+To open a project, go to its folder in Ubuntu and run `code .`, then choose **Reopen in Container**.
+
+Windows and Ubuntu each have their own SSH agent and saved logins. Do steps 2 and 4 below in both.
+
 ## 1. VS Code settings
 
 Press F1, choose **Preferences: Open User Settings (JSON)**, and add these lines. They must be in your user settings: a project can't set them for you.
@@ -92,7 +113,14 @@ This is so when one account or one saved login serves both, or when a work login
 
 ## 5. Sign in, and check
 
-In the container, run `gh auth login`. Choose GitHub.com, HTTPS and **Paste an authentication token**, and paste the dev token. If it asks whether to authenticate Git, answer no: that is already arranged. The sign-in is kept in a Docker volume, so it survives a rebuild. The token is stored there as readable text, which is another reason to limit it.
+Run `gh auth login`. Choose GitHub.com, HTTPS and **Paste an authentication token**, and paste the dev token. It may ask whether to authenticate Git with your GitHub credentials. The answer depends on where you are:
+
+| Where | Answer | Why |
+| --- | --- | --- |
+| In Ubuntu on Windows, once per computer | Yes | Nothing else tells Git there to use this sign-in |
+| In a container, once per project | No | The container's settings already do |
+
+Each container has its own sign-in, which is kept in a Docker volume, so it survives a rebuild. The token is stored there as readable text, which is another reason to limit it.
 
 Each time VS Code connects, a check runs in a terminal. To run it yourself:
 
